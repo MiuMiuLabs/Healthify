@@ -18,6 +18,16 @@ secrets/
 .claude/settings.local.json
 CLAUDE.local.md
 
+# Claude Code sandbox placeholders: empty device files that exist only inside the
+# sandbox, never real files of this repository
+/.bash_profile
+/.bashrc
+/.profile
+/.zprofile
+/.zshrc
+/.gitconfig
+/.ripgreprc
+
 # Local only: the founders' original brief and machine-specific notes
 /prompt.md
 /local/

@@ -25,7 +25,193 @@
       "Read(**/id_ed25519)",
       "Read(**/id_ecdsa)",
       "Read(**/service-account*.json)",
-      "Read(**/secrets/**)"
+      "Read(**/secrets/**)",
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(pkexec *)",
+      "Bash(doas *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.docker/**)",
+      "Read(~/.local/share/keyrings/**)",
+      "Read(~/.mozilla/**)",
+      "Read(~/.config/BraveSoftware/**)",
+      "Read(~/.claude/ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.git-credentials)",
+      "Read(~/.netrc)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.password-store/**)",
+      "Read(~/.pki/**)",
+      "Read(~/.config/Code/User/globalStorage/**)",
+      "Read(~/.config/VSCodium/User/globalStorage/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.gnupg/**)",
+      "Edit(~/.config/gh/**)",
+      "Edit(~/.docker/**)",
+      "Edit(~/.local/share/keyrings/**)",
+      "Edit(~/.mozilla/**)",
+      "Edit(~/.config/BraveSoftware/**)",
+      "Edit(~/.claude/ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.kube/**)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.profile)",
+      "Edit(~/.bash_profile)",
+      "Edit(~/.bash_login)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.xprofile)",
+      "Edit(~/.config/autostart/**)",
+      "Edit(~/.config/systemd/**)",
+      "Edit(~/.config/environment.d/**)",
+      "Edit(~/.local/bin/**)",
+      "Edit(~/.local/share/applications/**)",
+      "Edit(~/.gitconfig)",
+      "Edit(~/.config/git/**)",
+      "Edit(~/.npmrc)",
+      "Edit(~/.pypirc)",
+      "Edit(~/.config/Code/User/**)",
+      "Edit(~/.config/VSCodium/User/**)",
+      "Edit(**/.git/hooks/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(~/.claude/hooks/**)",
+      "Edit(~/.claude/tools/**)",
+      "Edit(~/.claude/hardening/**)",
+      "Bash(git push origin main)",
+      "Bash(git push origin main *)",
+      "Bash(git push * main)",
+      "Bash(git push * HEAD:main)",
+      "Bash(git push * HEAD:refs/heads/main)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force)",
+      "Bash(git push * -f)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(rm -rf *)",
+      "Bash(docker *)",
+      "Bash(curl * | *sh*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "enableAllProjectMcpServers": false,
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "gh *",
+      "git ls-remote *",
+      "git fetch *",
+      "git pull *",
+      "git push *",
+      "git clone *",
+      "docker *",
+      "npm *",
+      "uv *"
+    ],
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "raw.githubusercontent.com",
+        "objects.githubusercontent.com",
+        "release-assets.githubusercontent.com",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "huggingface.co",
+        "*.hf.co"
+      ],
+      "deniedDomains": [
+        "pastebin.com",
+        "transfer.sh",
+        "webhook.site",
+        "requestbin.com"
+      ]
+    },
+    "filesystem": {
+      "denyWrite": [
+        "~/.bashrc",
+        "~/.profile",
+        "~/.bash_profile",
+        "~/.zshrc",
+        "~/.gitconfig",
+        "~/.config/git",
+        "~/.config/autostart",
+        "~/.config/systemd",
+        "~/.local/bin",
+        "~/.claude/settings.json",
+        "~/.claude/hooks",
+        "~/.claude/tools",
+        "~/.claude/hardening"
+      ],
+      "denyRead": [
+        "~/.ssh",
+        "~/.gnupg",
+        "~/.config/gh",
+        "~/.docker",
+        "~/.local/share/keyrings",
+        "~/.mozilla",
+        "~/.config/BraveSoftware",
+        "~/.claude/ssh",
+        "~/.aws",
+        "~/.kube"
+      ]
+    },
+    "credentials": {
+      "files": [
+        { "path": "~/.git-credentials", "mode": "deny" },
+        { "path": "~/.netrc", "mode": "deny" },
+        { "path": "~/.claude/.credentials.json", "mode": "deny" },
+        { "path": "~/.password-store", "mode": "deny" },
+        { "path": "~/.pki", "mode": "deny" },
+        { "path": "~/.config/Code/User/globalStorage", "mode": "deny" },
+        { "path": "~/.config/VSCodium/User/globalStorage", "mode": "deny" }
+      ],
+      "envVars": [
+        { "name": "SSH_AUTH_SOCK", "mode": "deny" },
+        { "name": "GPG_AGENT_INFO", "mode": "deny" },
+        { "name": "GH_TOKEN", "mode": "deny" },
+        { "name": "GITHUB_TOKEN", "mode": "deny" },
+        { "name": "GITLAB_TOKEN", "mode": "deny" },
+        { "name": "NPM_TOKEN", "mode": "deny" },
+        { "name": "NODE_AUTH_TOKEN", "mode": "deny" },
+        { "name": "PYPI_TOKEN", "mode": "deny" },
+        { "name": "UV_PUBLISH_TOKEN", "mode": "deny" },
+        { "name": "TWINE_PASSWORD", "mode": "deny" },
+        { "name": "HF_TOKEN", "mode": "deny" },
+        { "name": "HUGGING_FACE_HUB_TOKEN", "mode": "deny" },
+        { "name": "ANTHROPIC_API_KEY", "mode": "deny" },
+        { "name": "OPENAI_API_KEY", "mode": "deny" },
+        { "name": "GEMINI_API_KEY", "mode": "deny" },
+        { "name": "AWS_ACCESS_KEY_ID", "mode": "deny" },
+        { "name": "AWS_SECRET_ACCESS_KEY", "mode": "deny" },
+        { "name": "AWS_SESSION_TOKEN", "mode": "deny" },
+        { "name": "GOOGLE_APPLICATION_CREDENTIALS", "mode": "deny" },
+        { "name": "DOCKER_AUTH_CONFIG", "mode": "deny" }
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|Write|Edit|MultiEdit|NotebookEdit|Read|WebFetch|mcp__.*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.py\"",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   }
 }
