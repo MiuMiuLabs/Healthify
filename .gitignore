@@ -1,0 +1,40 @@
+# Secrets: never commit. Templates such as .env.example are allowed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+id_ecdsa*
+service-account*.json
+secrets/
+
+# Claude Code: personal, machine-local settings
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Local only: the founders' original brief and machine-specific notes
+/prompt.md
+/local/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+tmp/
