@@ -28,7 +28,7 @@ AI-powered health and nutrition product built by two founders. Early stage: the 
 ## Language
 
 - Conversation with the founders: Greek.
-- Everything committed to the repository (code, docs, commit messages, pull requests): English (proposal P1 in the decision log).
+- Everything committed to the repository (code, docs, commit messages, pull requests): English (D8 in the decision log).
 
 ## Git and GitHub
 

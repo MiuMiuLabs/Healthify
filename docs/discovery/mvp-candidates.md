@@ -240,6 +240,8 @@ Status: **draft for founder review** · Date: 2026-12-09 · Builds on [`research
 
 ## 6. Platform (Recommendation): web app or PWA
 
+> **Correction 2026-12-12:** the founders do have a Mac, so the macOS reasoning below no longer applies. The platform is now a Flutter mobile app (D12 in the decision log); this section is kept as history.
+
 **Why:**
 - **One codebase**, and the demo is a link: no app-store review.
 - **No macOS on either founder's machine** (Phase 1 audit; the co-founder runs the same OS). iOS builds would need macOS or paid cloud builds.

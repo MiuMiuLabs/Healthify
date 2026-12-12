@@ -51,6 +51,8 @@ One founder described a fuller product vision, reproduced here close to how it w
   - **"Parallel by founder":** split the first slice into two independently developed modules (e.g. profile/targets/plan vs. AI logging/RAG/substitution dialogue) worked on in parallel by the two founders, built against an interface agreed before work starts — consistent with the modular-monolith direction already proposed (P6).
 - **Finding:** step counting with real accuracy requires native mobile sensor access and cannot be done in a plain web app or PWA — this means the step-counter feature specifically, whenever it is built, requires the mobile app track (§2 above), regardless of what platform the rest of the MVP uses.
 
+**Update 2026-12-12 (from the pull request #5 review and founder discussion):** substitution falls back to nearby **shops and restaurants**, with restaurant picks filtered by the user's remaining calorie budget; every flow (ingredient lookup, nearby browsing) also exists as a **manual, non-chat flow**; the weekly plan states grams per meal. This scope is now Approved as D13 in the decision log, and the sequencing alternatives above are settled as "one feature at a time" (build order still open).
+
 ## 6. Suggested next steps
 
 1. Second founder reviews this document and the existing Round 2 questions together.
