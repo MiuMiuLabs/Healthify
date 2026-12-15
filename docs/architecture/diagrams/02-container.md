@@ -2,7 +2,7 @@
 
 Status: **Proposed, for discussion** · Level: container · See [README](../README.md) for legend and assumptions.
 
-Deployable units and the protocols between them, for the full D13 scope (microservices, D15). Each founder's laptop runs the full stack, and the founder's phone connects to it through a WireGuard tunnel.
+Deployable units and the protocols between them, for the full D13 scope (microservices, D15). Every service we build is Python with FastAPI, and every database is PostgreSQL (D17). Keycloak is an off-the-shelf identity provider; it is drawn grey because we run it but do not build it. Each founder's laptop runs the full stack, and the founder's phone connects to it through a WireGuard tunnel.
 
 ```mermaid
 ---
@@ -16,19 +16,21 @@ flowchart LR
     subgraph LAPTOP["Same founder's laptop"]
         WG["WireGuard endpoint<br/>host or container: TBD<br/>one peer per paired device"]
         subgraph STACK["Docker stack: every service containerised"]
-            GW["gateway<br/>TypeScript (assumed)<br/>device auth, routing, SSE relay"]
-            BRAIN["ai-brain<br/>TypeScript (assumed)<br/>brain port + Claude Code adapter"]
-            TOOLS["mcp-tools<br/>MCP server, TypeScript (assumed)<br/>workflow-shaped tools, one container"]
-            NUT["nutrition<br/>language TBD<br/>food search, nutrient maths, RAG retrieval"]
-            PLA["places<br/>TypeScript (assumed)<br/>venue search facade"]
-            LOG["user-log<br/>TypeScript (assumed)<br/>food log, chat history, pending entries"]
-            PRO["profile<br/>TypeScript (assumed)<br/>onboarding, BMI, calorie target"]
-            MPL["meal-plan<br/>TypeScript (assumed)<br/>weekly plan, check-off, substitution"]
-            ACT["activity<br/>TypeScript (assumed)<br/>daily steps, step goal"]
+            GW["gateway<br/>Python / FastAPI<br/>JWT check, routing, SSE relay"]
+            BRAIN["ai-brain<br/>Python / FastAPI<br/>brain port + Claude Code adapter"]
+            TOOLS["mcp-tools<br/>MCP server, Python<br/>workflow-shaped tools, one container"]
+            NUT["nutrition<br/>Python / FastAPI<br/>food search, nutrient maths, RAG retrieval"]
+            PLA["places<br/>Python / FastAPI<br/>venue search facade"]
+            LOG["user-log<br/>Python / FastAPI<br/>food log, chat history, pending entries"]
+            PRO["profile<br/>Python / FastAPI<br/>onboarding, BMI, calorie target"]
+            MPL["meal-plan<br/>Python / FastAPI<br/>weekly plan, check-off, substitution"]
+            ACT["activity<br/>Python / FastAPI<br/>daily steps, step goal"]
             DB[("user-log database<br/>PostgreSQL")]
             PDB[("profile database<br/>PostgreSQL")]
             MDB[("meal-plan database<br/>PostgreSQL")]
             ADB[("activity database<br/>PostgreSQL")]
+            IDP["identity provider<br/>Keycloak<br/>OIDC login, issues access and refresh tokens"]
+            KDB[("Keycloak database<br/>PostgreSQL")]
             NDB[("nutrition store<br/>foods, recipes, pgvector for RAG<br/>PostgreSQL")]
         end
         CREDS[("claude-config<br/>named volume<br/>Claude login done inside the container")]
@@ -43,6 +45,9 @@ flowchart LR
 
     APP ==>|"WireGuard tunnel: REST + SSE"| WG
     WG -->|"tunnel traffic to the gateway address"| GW
+    WG -->|"tunnel traffic to the identity provider: OIDC Authorization Code + PKCE"| IDP
+    GW -->|"HTTPS: signing keys (JWKS)"| IDP
+    IDP --> KDB
     GW -->|"chat requests, SSE events, confirm cards"| BRAIN
     GW -->|"REST: log, history, confirm"| LOG
     GW -->|"REST: food search, manual correction"| NUT
@@ -75,9 +80,10 @@ flowchart LR
     classDef data fill:#dcfce7,stroke:#15803d,color:#0f172a
     classDef external fill:#e5e7eb,stroke:#4b5563,color:#0f172a
     classDef tbd fill:#fef9c3,stroke:#a16207,stroke-dasharray:5 5,color:#0f172a
-    class APP,GW,BRAIN,PLA,LOG,PRO,MPL,ACT service
+    class APP,GW,BRAIN,NUT,PLA,LOG,PRO,MPL,ACT service
+    class IDP external
     class TOOLS tool
-    class DB,NDB,CREDS,PDB,MDB,ADB data
+    class DB,NDB,CREDS,PDB,MDB,ADB,KDB data
     class ANTH,GPL external
-    class WG,NUT,FOOD,REC tbd
+    class WG,FOOD,REC tbd
 ```

@@ -2,7 +2,7 @@
 
 Status: **Proposed, for discussion**. Nothing here is approved or locked. This folder holds drafts for the second founder to review, challenge and correct. Items move to [`../decision-log.md`](../decision-log.md) only after both founders agree.
 
-Scope: the full product in D13 (onboarding and calorie target, weekly plan, daily calorie counter, ingredient substitution, step counter, food logging, nearby venues), on the platform in D12 (Flutter app over WireGuard) and the microservices architecture in D15. Where a choice was not stated by the founders, it is listed under "Assumptions" below.
+Scope: the full product in D13 (onboarding and calorie target, weekly plan, daily calorie counter, ingredient substitution, step counter, food logging, nearby venues), on the platform in D12 (Flutter app over WireGuard), the microservices architecture in D15, the build order in D19 and the backend stack in D20 (Python with FastAPI, PostgreSQL, Keycloak). Where a choice was not stated by the founders, it is listed under "Assumptions" below.
 
 ## Diagrams
 
@@ -26,6 +26,8 @@ Diagrams are Mermaid text, so they can be reviewed in pull requests. One diagram
 | 14 | [`14-seq-replace-meal-manual.md`](diagrams/14-seq-replace-meal-manual.md) | Replacing a planned meal from the Today tab (pencil, food search, amount) | Sequence |
 | 15 | [`15-seq-tick-meal.md`](diagrams/15-seq-tick-meal.md) | Ticking a planned meal and updating the daily calorie counter | Sequence |
 | 16 | [`16-seq-step-sync.md`](diagrams/16-seq-step-sync.md) | Step sync from HealthKit or Health Connect | Sequence |
+| 17 | [`17-seq-walking-skeleton.md`](diagrams/17-seq-walking-skeleton.md) | Walking skeleton for feature 1: onboarding from Flutter to PostgreSQL | Sequence |
+| 18 | [`18-seq-user-login.md`](diagrams/18-seq-user-login.md) | User login with Keycloak (OIDC, PKCE) and an authorised request | Sequence |
 
 ## Legend
 
@@ -34,7 +36,7 @@ Diagrams are Mermaid text, so they can be reviewed in pull requests. One diagram
 | Blue | Service we build |
 | Purple | Tool layer (MCP) |
 | Green | Data store or volume |
-| Grey | External system or person |
+| Grey | External system or person, or off-the-shelf software we run but do not build (Keycloak) |
 | Yellow, dashed outline | Undecided (TBD) |
 | Thick arrow | Crosses the network boundary from the phone |
 | Dashed arrow | Optional, later, or undecided |
@@ -43,7 +45,7 @@ Diagrams are Mermaid text, so they can be reviewed in pull requests. One diagram
 
 These were chosen while drawing and were not stated by the founders. Each is open for challenge.
 
-1. TypeScript for gateway, ai-brain, mcp-tools, places, user-log, profile, meal-plan and activity. The language of nutrition is open.
+1. ~~TypeScript for the services~~ Replaced by D20: every service is Python with FastAPI.
 2. Services follow D15 and D16. Each service with data has its own PostgreSQL (D17); places has none.
 3. Docker networks are split into `edge`, `core` (internal), `egress` and `data-*`. A Compose network marked `internal` has no internet access, so services that need it also join `egress`.
 4. The gateway publishes a port only on the WireGuard address. That address must exist before Docker starts.
@@ -51,7 +53,7 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 6. Numbers on confirm cards come from services, not from model text.
 7. Chat history belongs to user-log. ai-brain keeps only session state.
 8. One user per laptop, because each founder runs their own stack.
-9. Pairing uses a QR code with the WireGuard config and a single-use token. Where the private key is generated is undecided.
+9. Pairing uses a QR code with the WireGuard config. It proves the device only; the user proves identity by logging in to Keycloak (diagram 18), so the earlier device credential and pairing token are dropped. Where the private key is generated is undecided.
 10. user-log is the only record of calories eaten. Ticking or replacing a planned meal makes meal-plan write a log entry there, so the daily counter cannot count a meal twice.
 11. No Google Places content is stored. The restriction comes from [`../discovery/research.md`](../discovery/research.md) §3.2 and has not been re-checked.
 
@@ -59,6 +61,8 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 13. Every flow has a manual in-app path and a chat path that call the same service endpoints. The manual path is built first, then the assistant.
 14. The remaining calorie budget is computed by services (profile target minus user-log total), never by the model.
 15. Steps are read on the phone from HealthKit or Health Connect and sent to activity; the sync trigger is TBD.
+16. Keycloak runs as one more container with its own PostgreSQL, published on the WireGuard address next to the gateway so the phone can reach the login page.
+17. The gateway verifies access tokens and forwards the verified user id; domain services trust that id only on the internal network and check data ownership themselves. How the gateway proves itself to services is still TBD (diagram 4).
 
 ## Open points
 
@@ -76,4 +80,4 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 2. Mark anything wrong, missing or over-designed as a pull request comment.
 3. Say which assumptions you reject.
 
-Conventions for these diagrams are in the `diagram-conventions` skill (`.claude/skills/diagram-conventions/SKILL.md`). Node IDs stay stable between revisions so diffs stay readable: `APP`, `WG`, `GW`, `BRAIN`, `TOOLS`, `NUT`, `PLA`, `LOG`, `PRO`, `MPL`, `ACT`, `DB`, `NDB`, `PDB`, `MDB`, `ADB`, `CREDS`.
+Conventions for these diagrams are in the `diagram-conventions` skill (`.claude/skills/diagram-conventions/SKILL.md`). Node IDs stay stable between revisions so diffs stay readable: `APP`, `WG`, `GW`, `BRAIN`, `TOOLS`, `NUT`, `PLA`, `LOG`, `PRO`, `MPL`, `ACT`, `DB`, `NDB`, `PDB`, `MDB`, `ADB`, `CREDS`, `IDP`, `KDB`.

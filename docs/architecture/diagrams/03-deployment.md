@@ -19,6 +19,9 @@ flowchart LR
             subgraph PUB["Published only on the WireGuard address"]
                 GW["gateway<br/>networks: edge, core"]
             end
+            subgraph PUB2["Published only on the WireGuard address (login)"]
+                IDP["identity provider (Keycloak)<br/>networks: edge, data-idp"]
+            end
             subgraph NOEGR["No internet egress (internal networks)"]
                 TOOLS["mcp-tools<br/>networks: core"]
                 LOG["user-log<br/>networks: core, data-log"]
@@ -30,6 +33,7 @@ flowchart LR
                 PDB[("profile database<br/>networks: data-pro")]
                 MDB[("meal-plan database<br/>networks: data-mpl")]
                 ADB[("activity database<br/>networks: data-act")]
+                KDB[("Keycloak database<br/>networks: data-idp")]
             end
             subgraph EGR["Internet egress allowed"]
                 BRAIN["ai-brain<br/>networks: core, egress"]
@@ -47,6 +51,9 @@ flowchart LR
     PH ==>|"WireGuard UDP over the local network"| FW
     FW --> WGI
     WGI -->|"tunnel traffic to the published gateway port"| GW
+    WGI -->|"tunnel traffic to the published login port"| IDP
+    GW -->|"edge network, JWKS"| IDP
+    IDP -->|"data-idp network"| KDB
     GW -->|"core network"| BRAIN
     GW -->|"core network"| LOG
     GW -->|"core network"| NUT
@@ -78,9 +85,10 @@ flowchart LR
     classDef data fill:#dcfce7,stroke:#15803d,color:#0f172a
     classDef external fill:#e5e7eb,stroke:#4b5563,color:#0f172a
     classDef tbd fill:#fef9c3,stroke:#a16207,stroke-dasharray:5 5,color:#0f172a
-    class GW,LOG,BRAIN,PLA,PRO,MPL,ACT service
+    class GW,LOG,BRAIN,PLA,PRO,MPL,ACT,NUT service
+    class IDP external
     class TOOLS tool
-    class DB,NDB,VOL,PDB,MDB,ADB data
+    class DB,NDB,VOL,PDB,MDB,ADB,KDB data
     class PH,ANTH,GPL external
-    class FW,WGI,NUT,FOOD tbd
+    class FW,WGI,FOOD tbd
 ```

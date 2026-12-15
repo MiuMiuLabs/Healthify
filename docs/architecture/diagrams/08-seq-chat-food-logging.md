@@ -20,7 +20,7 @@ sequenceDiagram
 
     U->>APP: types "two eggs and toast for breakfast"
     APP->>GW: POST chat message (REST over WireGuard)
-    GW->>GW: check device credential
+    GW->>GW: verify access token (Keycloak JWKS)
     GW->>BR: chat request
     BR->>AN: prompt plus tool definitions (HTTPS)
     AN-->>BR: tool call: search_foods

@@ -2,7 +2,7 @@
 
 Status: **Proposed, for discussion** · Level: container · See [README](../README.md) for legend and assumptions.
 
-Which credential protects which hop, and where each secret is stored. Only names and locations appear here, never values. How secrets are stored is undecided.
+Which credential protects which hop, and where each secret is stored. Only names and locations appear here, never values. How secrets are stored is undecided. Two layers protect the phone hop: WireGuard proves the device, the Keycloak access token proves the user. Every domain service still checks that the requested data belongs to the user id the gateway forwards.
 
 ```mermaid
 ---
@@ -10,11 +10,12 @@ title: Healthify credentials and trust boundaries - Container (Proposed)
 ---
 flowchart LR
     subgraph Z0["Zone 0: phone"]
-        APP["Mobile app<br/>holds device credential and WireGuard peer key"]
+        APP["Mobile app<br/>holds WireGuard peer key and OIDC tokens<br/>in the platform secure storage"]
     end
 
     subgraph Z1["Zone 1: authenticated edge"]
-        GW["gateway<br/>checks device credential on every request"]
+        GW["gateway<br/>verifies the access token (signature, expiry, audience)<br/>on every request, forwards the user id"]
+        IDP["identity provider (Keycloak)<br/>user login, token issuing"]
     end
 
     subgraph Z2["Zone 2: AI zone (model output is untrusted)"]
@@ -42,10 +43,12 @@ flowchart LR
         S3[("MCP token for mcp-tools")]
         S4[("Per-service credentials<br/>tools and meal-plan to each domain service")]
         S5[("Google Places API key")]
-        S6[("Pairing token<br/>single use, short expiry")]
+        S6[("Keycloak admin and database credentials")]
     end
 
-    APP ==>|"WireGuard peer key, then device credential"| GW
+    APP ==>|"WireGuard peer key, then OIDC login (Authorization Code + PKCE)"| IDP
+    APP ==>|"WireGuard peer key, then bearer access token"| GW
+    GW -->|"JWKS: public signing keys"| IDP
     GW -->|"internal network, gateway-to-service credential (TBD)"| BRAIN
     BRAIN -->|"bearer token issued for mcp-tools only"| TOOLS
     TOOLS -->|"own credential per service, no token passthrough"| NUT
@@ -63,7 +66,7 @@ flowchart LR
     PLA -->|"API key"| GPL
 
     S1 -.-> APP
-    S6 -.-> APP
+    S6 -.-> IDP
     S2 -.-> BRAIN
     S3 -.-> BRAIN
     S3 -.-> TOOLS
@@ -77,6 +80,7 @@ flowchart LR
     classDef external fill:#e5e7eb,stroke:#4b5563,color:#0f172a
     classDef tbd fill:#fef9c3,stroke:#a16207,stroke-dasharray:5 5,color:#0f172a
     class APP,GW,BRAIN,NUT,PLA,LOG,PRO,MPL,ACT service
+    class IDP external
     class TOOLS tool
     class ANTH,GPL external
     class S1,S2,S3,S4,S5,S6 tbd
