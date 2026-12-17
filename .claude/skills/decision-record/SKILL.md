@@ -1,14 +1,14 @@
 ---
 name: decision-record
-description: Draft a Healthify decision-log entry, and an ADR for architecture decisions, in chat using the project's status vocabulary. Drafts only; never edits files and never marks anything Approved without the founder's recorded approval.
+description: Record a Healthify decision-log entry, and an ADR for architecture decisions, using the project's status vocabulary. Edits docs/decision-log.md and docs/adr/ only when a founder asks to record something; never marks anything Approved without the founder's recorded approval.
 argument-hint: "[decision, proposal or open question to record]"
-disable-model-invocation: true
+
 ---
 # Decision record
 
 Topic: $ARGUMENTS
 
-If no topic was given, ask what to record. Output goes to the chat only. Do not create or edit files, branches or pull requests: the founders give a separate, explicit order for git.
+If no topic was given, ask what to record. When a founder asks to record it, edit docs/decision-log.md (and create the ADR file, if one applies) on the current branch; otherwise show the draft in chat. Never commit, push or open a pull request: the founders give a separate, explicit order for git.
 
 ## Rules
 1. Read docs/decision-log.md first. Reuse the format of the table the row belongs to and find the next free ID: D<n> for Approved decisions, P<n> for Proposed items.
@@ -24,7 +24,7 @@ Approved table: | D<n> | YYYY-MM-DD | decision in one or two sentences | consequ
 Proposed table: | P<n> | proposal | notes: sources, dependencies |
 
 ### 2. ADR (architecture or stack decisions only)
-Proposed file name, not created: docs/adr/NNNN-short-title.md. Keep it under one page, with this structure:
+Proposed file name: docs/adr/NNNN-short-title.md. Keep it under one page, with this structure:
 - Title (short, imperative)
 - Status: Proposed, Approved, or Superseded by ...
 - Context and problem statement
