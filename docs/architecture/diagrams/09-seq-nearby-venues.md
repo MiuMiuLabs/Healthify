@@ -2,7 +2,7 @@
 
 Status: **Proposed, for discussion** · Level: flow · See [README](../README.md) for legend and assumptions.
 
-Venue search through Google Places (D10). Build order is open (D13). Location precision sent to Google is an open point (README).
+Venue search through Google Places (D10). Feature 7 in the build order (D19). Location precision sent to Google is an open point (README).
 
 ```mermaid
 ---

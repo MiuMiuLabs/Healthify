@@ -46,7 +46,7 @@ Diagrams are Mermaid text, so they can be reviewed in pull requests. One diagram
 These were chosen while drawing and were not stated by the founders. Each is open for challenge.
 
 1. ~~TypeScript for the services~~ Replaced by D20: every service is Python with FastAPI.
-2. Services follow D15 and D16. Each service with data has its own PostgreSQL (D17); places has none.
+2. Services follow D15 and D16. Each service with data has its own PostgreSQL (D17); places has none. *Now Approved as D16 and D17.*
 3. Docker networks are split into `edge`, `core` (internal), `egress` and `data-*`. A Compose network marked `internal` has no internet access, so services that need it also join `egress`.
 4. The gateway publishes a port only on the WireGuard address. That address must exist before Docker starts.
 5. Write tools never write final data. They create a `pending` entry, and the app confirms it through the gateway, not through the AI.
@@ -56,8 +56,7 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 9. Pairing uses a QR code with the WireGuard config. It proves the device only; the user proves identity by logging in to Keycloak (diagram 18), so the earlier device credential and pairing token are dropped. Where the private key is generated is undecided.
 10. user-log is the only record of calories eaten. Ticking or replacing a planned meal makes meal-plan write a log entry there, so the daily counter cannot count a meal twice.
 11. No Google Places content is stored. The restriction comes from [`../discovery/research.md`](../discovery/research.md) §3.2 and has not been re-checked.
-
-12. RAG retrieval lives in nutrition with pgvector in its own PostgreSQL (D17). The recipe source and the embedding model are TBD.
+12. RAG retrieval lives in nutrition with pgvector in its own PostgreSQL. *Now Approved as D17.* The recipe source and the embedding model are TBD.
 13. Every flow has a manual in-app path and a chat path that call the same service endpoints. The manual path is built first, then the assistant.
 14. The remaining calorie budget is computed by services (profile target minus user-log total), never by the model.
 15. Steps are read on the phone from HealthKit or Health Connect and sent to activity; the sync trigger is TBD.
@@ -72,6 +71,7 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 - **Location precision** sent to Google (location and health data, GDPR).
 - **What the audit log may contain**, so that it never stores health values.
 - **Claude sign-in inside the container.** The sign-in has an end date. Its real behaviour in our setup is untested. Candidate for a spike.
+- **User and device records after Keycloak.** The data model (diagram 11) still gives user-log a `USER_ACCOUNT` and a `DEVICE` table from the time when the gateway issued device credentials. With Keycloak (assumptions 9, 16, 17) user accounts live in Keycloak and WireGuard peers live in the WireGuard config. Whether user-log keeps a local user record keyed by the Keycloak user id, and whether `DEVICE` is still needed, is undecided.
 - **Food data and recipe sources.** The database engine is decided (D17); data source research is pending, with Greek sources named explicitly because the research tool only searches from the US.
 
 ## How to review

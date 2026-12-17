@@ -1,6 +1,8 @@
 # Discovery research (Phase 2)
 
-Status: **draft for founder review** · Research date: 2026-12-09 · Scope: decisions D1–D4 in [`../decision-log.md`](../decision-log.md)
+Status: **Phase 2 draft, kept as history** (Phase 2 closed 2026-12-17, D26) · Research date: 2026-12-09 · Scope: decisions D1–D4 in [`../decision-log.md`](../decision-log.md)
+
+> **Note 2026-12-17:** later decisions changed the context: Greece is the first market (D9, amends D4), Google Places is the venue provider (D10), and the client is a Flutter mobile app (D12). The research itself was not redone for Greece; Greek food and venue sources are an open research item in the decision log.
 
 **Method.** Three parallel research passes covered: market and competitors; food and places data; AI value and regulation. A synthesis followed. Each pass ran 30–45 web searches and fetches.
 

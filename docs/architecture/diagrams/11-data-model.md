@@ -4,6 +4,8 @@ Status: **Proposed, for discussion** · Level: data · See [README](../README.md
 
 A logical model, not a schema. Each owning service stores its part in its own PostgreSQL (D17). Dashed relationships are soft references across services, with no database-level foreign key. It covers the full D13 scope.
 
+> **Not yet revised for Keycloak (D20).** `USER_ACCOUNT` and `DEVICE` below date from the earlier device-credential design. User accounts now live in Keycloak and the user id is the one the gateway forwards from the verified token; WireGuard peers are not stored by the gateway. See the open point in the [README](../README.md#open-points).
+
 **Ownership (assumed, one database per service, D15):**
 
 | Service | Owns |

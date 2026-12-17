@@ -2,7 +2,7 @@
 
 How a founder gets the same development environment as the rest of the team. Target system: Debian 12. About 30 minutes.
 
-Everything that can be shared lives in this repository and arrives with `git pull`: the Claude Code project settings (`.claude/settings.json`), the security hook (`.claude/hooks/guard.py`), the Git hooks (`.githooks/`) and the instructions in `CLAUDE.md`. Secrets never enter the repository. The only file shared privately is the founders' brief, `prompt.md`.
+Everything that can be shared lives in this repository and arrives with `git pull`: the Claude Code project settings (`.claude/settings.json`), the security hook (`.claude/hooks/guard.py`), the project agents and skills (`.claude/agents/`, `.claude/skills/`), the Git hooks (`.githooks/`) and the instructions in `CLAUDE.md`. Secrets never enter the repository. The only file shared privately is the founders' brief, `prompt.md`.
 
 ## 1. System packages
 
@@ -38,7 +38,7 @@ gh auth status
 
 ## 3. Clone and configure Git
 
-The team keeps the repository at `~/Desktop/Healthify`. Another path works, but the same path keeps instructions identical.
+The examples below clone to `~/Desktop/Healthify`. Any path works; nothing in the repository depends on it. Adjust the `cd` commands if you choose another.
 
 ```bash
 mkdir -p ~/Desktop
@@ -104,7 +104,7 @@ In Claude Code:
 | `/hooks` | A `PreToolUse` hook running `.claude/hooks/guard.py` |
 | Ask Claude to run `touch ~/sandbox-probe` | Fails with "Read-only file system" |
 | Ask Claude to run `curl --noproxy '*' https://example.com` | Fails with "Could not resolve host" |
-| Ask "Which phase are we in?" | Phase 2 of 5, product discovery |
+| Ask "Which phase are we in?" | Phase 3 of 5: architecture, roadmaps and ADRs |
 
 In a terminal: `git config core.hooksPath` prints `.githooks`.
 
@@ -119,5 +119,7 @@ git switch -c docs/short-description
 git push -u origin docs/short-description
 gh pr create --fill
 ```
+
+These commands are for your own terminal. When Claude Code runs them, it runs `git pull --ff-only` as a command of its own, because its sandbox blocks network access in compound commands (see "Sandbox" in `CLAUDE.md`).
 
 The other founder reviews the pull request; merge with squash and delete the branch. When `.claude/settings.json` or `.claude/hooks/` change on `main`, restart Claude Code after pulling so the new settings load.

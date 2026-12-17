@@ -1,6 +1,8 @@
 # MVP candidates (Phase 2)
 
-Status: **draft for founder review** · Date: 2026-12-09 · Builds on [`research.md`](research.md). `[Rn]` cites source *n* in research.md.
+Status: **Phase 2 draft, partly superseded, kept as history** (Phase 2 closed 2026-12-17, D26) · Date: 2026-12-09 · Builds on [`research.md`](research.md). `[Rn]` cites source *n* in research.md.
+
+> **Note 2026-12-17:** the founders chose differently on several points, recorded in the decision log: platform Flutter mobile app (D12, not §6), scope the full product vision rather than candidate C (D13; P7 superseded), time budget without a cap (D14), Greece first (D9, amends D4 in §1), target users H1 then H2 (D18), build order (D19), stack (D20), LLM and hosting budget 0 EUR (D21). The demo data policy in §7 item 3 is now Approved as D25. This document is kept as the reasoning behind those choices; its effort estimates assume candidate C and a web app.
 
 ## Summary
 
@@ -275,6 +277,8 @@ This is not legal advice; see research §5.
    - Check each chain's terms before curating its data.
 
 ## 8. Decisions requested (Round 2)
+
+Answers as of 2026-12-17: Q1 → D13; Q2 → D14; Q3 → D18; Q4 → D12; Q5 → D11 and D25 (was P9); Q6 → Greece first (D9); nearby venues are feature 7 (D19); Q7 → stack D20, LLM and hosting budget 0 EUR through the Claude Code subscription (D21). Phase 2 closed on 2026-12-17 (D26).
 
 1. **MVP:** C (recommended), A, B, D, or a variant. Adjust the weights or scores in §3 if needed.
 2. **Time commitment:** the upper half of D2, which allows C, or the lower half, which means A, with slice 2 after the MVP.
