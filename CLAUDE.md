@@ -35,7 +35,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 - Never add AI attribution (D22): no `Co-authored-by: Claude` or `Co-authored-by: Anthropic` trailers, no "Generated with" lines, no AI identity as author. `attribution` in `.claude/settings.json` turns off Claude Code's defaults.
 - Keep the configured human Git identity. Never change it, never commit or push without explicit approval, and never rewrite history.
-- Use `gh` and git for GitHub, not a GitHub MCP server (D23: no MCP servers in the development tooling for now). Remote: `MiuMiuOrganization/Healthify` (private; organization on GitHub Free).
+- Use `gh` and git for GitHub, not a GitHub MCP server (D23: no MCP servers in the development tooling for now). Remote: `MiuMiuLabs/Healthify` (private; organization on GitHub Free). The repository moved there from `MiuMiuOrganization/Healthify`; GitHub redirects the old URL, but clones should point `origin` at the new one (see `docs/setup.md`).
 
 ### Branches and pull requests (D6)
 

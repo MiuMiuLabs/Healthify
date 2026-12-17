@@ -42,8 +42,15 @@ The examples below clone to `~/Desktop/Healthify`. Any path works; nothing in th
 
 ```bash
 mkdir -p ~/Desktop
-gh repo clone MiuMiuOrganization/Healthify ~/Desktop/Healthify
+gh repo clone MiuMiuLabs/Healthify ~/Desktop/Healthify
 cd ~/Desktop/Healthify
+```
+
+The repository moved from `MiuMiuOrganization/Healthify` to `MiuMiuLabs/Healthify`. GitHub redirects the old URL for now, but an existing clone should point `origin` at the new location:
+
+```bash
+git remote set-url origin https://github.com/MiuMiuLabs/Healthify.git
+git remote -v
 ```
 
 Set your identity for this repository, unless you already set it globally. The email becomes public if the repository goes public; GitHub's noreply address (`<id>+<login>@users.noreply.github.com`) avoids that. Add the email you use to <https://github.com/settings/emails> so commits link to your account.
