@@ -22,7 +22,7 @@ flowchart LR
         ALT["Other adapters<br/>local model or other LLM, later"]
     end
     TOOLS["mcp-tools"]
-    VOL[("claude-config volume")]
+    VOL[("Claude token<br/>Compose secret")]
     ANTH["Anthropic"]
 
     GW -->|"chat request"| API
@@ -36,7 +36,7 @@ flowchart LR
     EVT -->|"events"| API
     API -->|"SSE"| GW
     HEALTH -->|"status ok or sign-in expired"| API
-    HEALTH -.->|"reads login state"| VOL
+    HEALTH -.->|"checks token exists"| VOL
     CC -->|"MCP over HTTP"| TOOLS
     CC -->|"HTTPS"| ANTH
     VOL -.->|"mount"| CC

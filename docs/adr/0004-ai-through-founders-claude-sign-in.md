@@ -39,9 +39,9 @@ Bad:
 
 Risks:
 
-- How the sign-in behaves inside a container is untested ([`../architecture/README.md`](../architecture/README.md), open points). Spike candidate.
-- Whether both founders can run sessions at the same time under one shared account is not researched (decision log, open questions).
-- The Agent SDK version and its Python package are not verified yet (D20 requires that before implementation).
+- The sign-in works inside a container, also after a restart (spike S3, [`../spikes/s3-claude-sign-in.md`](../spikes/s3-claude-sign-in.md)). A token that really expired is not tested yet.
+- One shared account is ruled out: Anthropic's consumer terms do not allow it. Each founder uses their own token (D37).
+- The spike used `claude-agent-sdk` 0.2.205. The version is checked again when ai-brain is built (D20).
 
 ## Confirmation
 

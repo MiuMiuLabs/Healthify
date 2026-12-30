@@ -70,7 +70,7 @@ These were chosen while drawing and were not stated by the founders. Each is ope
 - **Where WireGuard runs**, on the host or in a container, and the effect on when the gateway address exists.
 - **Location precision** sent to Google (location and health data, GDPR).
 - **What the audit log may contain**, so that it never stores health values.
-- **Claude sign-in inside the container.** The sign-in has an end date. Its real behaviour in our setup is untested. Candidate for a spike.
+- ~~**Claude sign-in inside the container.**~~ Answered by spike S3 ([`../spikes/s3-claude-sign-in.md`](../spikes/s3-claude-sign-in.md)): each founder's own token, mounted as a secret (D37).
 - **User and device records after Keycloak.** The data model (diagram 11) still gives user-log a `USER_ACCOUNT` and a `DEVICE` table from the time when the gateway issued device credentials. With Keycloak (assumptions 9, 16, 17) user accounts live in Keycloak and WireGuard peers live in the WireGuard config. Whether user-log keeps a local user record keyed by the Keycloak user id, and whether `DEVICE` is still needed, is undecided.
 - **Food data and recipe sources.** The database engine is decided (D17); data source research is pending, with Greek sources named explicitly because the research tool only searches from the US.
 

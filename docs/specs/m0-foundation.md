@@ -83,7 +83,8 @@ Each spike uses a `spike/` branch, may be thrown away, and ends with a Finding: 
 - **Question:** does a headless Claude Agent SDK session work inside a container with the founder's own sign-in, and does it survive a restart?
 - **Informs:** ADR 0004 (D27), M5.
 - **Success:** the session answers before and after a container restart, and we know what an expired or missing sign-in looks like to the calling code.
-- **Security:** the sign-in lives in a named volume. It never enters the image, the repository or the logs.
+- **Result (2026-12-30):** works with a token mounted as a secret, so no volume is needed ([Finding](../spikes/s3-claude-sign-in.md), D37). The other founder's run is pending.
+- **Security:** the token lives in an ignored local file. It never enters the image, the repository or the logs.
 - **Who:** the founder with the 16 GB laptop.
 - **Time box:** 6 hours.
 

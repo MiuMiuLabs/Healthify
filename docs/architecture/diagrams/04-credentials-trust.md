@@ -39,7 +39,7 @@ flowchart LR
 
     subgraph SECRETS["Secret storage (mechanism TBD, no values in the repo)"]
         S1[("WireGuard keys<br/>host config")]
-        S2[("claude-config volume<br/>Claude login")]
+        S2[("Claude token<br/>Compose secret")]
         S3[("MCP token for mcp-tools")]
         S4[("Per-service credentials<br/>tools and meal-plan to each domain service")]
         S5[("Google Places API key")]
@@ -62,7 +62,7 @@ flowchart LR
     TOOLS -->|"own credential per service"| MPL
     MPL -->|"own credential per service"| NUT
     MPL -->|"own credential per service"| LOG
-    BRAIN -->|"Claude login from volume"| ANTH
+    BRAIN -->|"Claude token from secret"| ANTH
     PLA -->|"API key"| GPL
 
     S1 -.-> APP
