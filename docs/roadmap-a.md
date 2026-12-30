@@ -164,7 +164,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Operational load of nine services, one PostgreSQL each, plus Keycloak | Slow features, laptop memory | M0 memory spike; add services only when a feature needs them (D19) |
+| Operational load of nine services, one PostgreSQL each, plus Keycloak | Slow features, laptop memory | M0 memory spike done: it fits, 6 GB limit for the full stack (D38); add services only when a feature needs them (D19) |
 | TLS in the tunnel blocked by iOS/Android | Phone cannot call the gateway | M0 spike; result required before M2 |
 | Claude sign-in inside a container fails or expires often | Chat unusable | M0 spike; degraded mode in M5; manual flows always work |
 | Terms-of-service risk of a personal subscription (ADR 0004) | Access could be restricted | Accepted for local stage (D21); provider kept behind ai-brain |
