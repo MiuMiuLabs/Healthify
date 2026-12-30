@@ -93,6 +93,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 ### M0 Foundation (before feature 1)
 
 - **Goal:** everything a feature needs exists, so M1 is only feature work.
+- **Spec:** [`specs/m0-foundation.md`](specs/m0-foundation.md).
 - **Decisions needed first:** none; P5 settled by D28 (public repository, GitHub Actions). Before going public: history scan for secrets and personal data (done 2026-12-30) and removal of the personal email addresses it found (D34, method D35).
 - **Scope:** uv workspace with `common` package; Docker Compose skeleton; pre-commit, ruff, pyright, pytest with testcontainers; CI on pull requests if decided; library versions verified (D20); narrow the D5 sandbox list (open question); local secrets handling for databases and Keycloak (never in the repository, D7); backup approach for the per-service databases.
 - **Spikes (time-boxed, branch type `spike/`):** TLS inside the tunnel on iOS and Android; Claude Agent SDK sign-in inside a container (ADR 0004); memory use of one PostgreSQL per service plus Keycloak on the founders' laptops (ADR 0001, 0003).
