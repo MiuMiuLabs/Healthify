@@ -4,7 +4,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 ## Current state
 
-- Foundation assignment, **Phase 3 of 5: architecture, roadmaps and ADRs**. Phase 2 (product discovery) closed on 2026-12-17 (D26). Architecture drafts exist; ADRs 0001–0004 record the approved architecture decisions (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B not written yet. No application code yet; build in the order of Roadmap A, starting with M0, and only after the milestone's spec is merged.
+- Foundation assignment, **Phase 3 of 5: architecture, roadmaps and ADRs**. Phase 2 (product discovery) closed on 2026-12-17 (D26). Architecture drafts exist; ADRs 0001–0004 record the approved architecture decisions (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B direction approved (`docs/roadmap-b.md`, D32). No application code yet; build in the order of Roadmap A, starting with M0, and only after the milestone's spec is merged.
 - Decisions and their status live in `docs/decision-log.md`. Read it first; it is the source of truth.
 - Discovery work (Phase 2, kept as history) lives in `docs/discovery/`; architecture drafts (Proposed) in `docs/architecture/`; architecture decision records in `docs/adr/`.
 - Machine setup for a founder: `docs/setup.md`.
@@ -14,7 +14,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 1. Environment and repository audit: done (2026-12-09).
 2. Product discovery and research: done (2026-12-17, D26); outcomes recorded as D8–D26.
-3. Architecture, Roadmap A (fast MVP), Roadmap B (long-term vision), ADRs: in progress; architecture drafts started (`docs/architecture/`); ADRs 0001–0004 written (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B not written yet and needs founder approval.
+3. Architecture, Roadmap A (fast MVP), Roadmap B (long-term vision), ADRs: in progress; architecture drafts started (`docs/architecture/`); ADRs 0001–0004 written (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B direction approved (`docs/roadmap-b.md`, D32).
 4. Development environment and agent harness: after approval.
 5. Verification and handover.
 
@@ -35,7 +35,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 - Never add AI attribution (D22): no `Co-authored-by: Claude` or `Co-authored-by: Anthropic` trailers, no "Generated with" lines, no AI identity as author. `attribution` in `.claude/settings.json` turns off Claude Code's defaults.
 - Keep the configured human Git identity. Never change it, never commit or push without explicit approval, and never rewrite history.
-- Use `gh` and git for GitHub, not a GitHub MCP server (D23: no MCP servers in the development tooling for now). Remote: `MiuMiuLabs/Healthify` (private, to become public by D28; organization on GitHub Free). The repository moved there from `MiuMiuOrganization/Healthify`; GitHub redirects the old URL, but clones should point `origin` at the new one (see `docs/setup.md`).
+- Use `gh` and git for GitHub, not a GitHub MCP server (D23: no MCP servers in the development tooling for now). Remote: `MiuMiuLabs/Healthify` (private, to become public by D28 after the other founder reviews it, D35; proprietary `LICENSE`, D33; organization on GitHub Free). It was recreated on 2026-12-30 with a clean history (D35); the old one is `MiuMiuLabs/Healthify-archive` (private). Clones made before that date must not push here: make a fresh clone (see `docs/setup.md`).
 
 ### Branches and pull requests (D6)
 
