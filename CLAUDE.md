@@ -4,7 +4,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 ## Current state
 
-- Foundation assignment, **Phase 3 of 5: architecture, roadmaps and ADRs**. Phase 2 (product discovery) closed on 2026-12-17 (D26). Architecture drafts exist; ADRs 0001–0004 record the approved architecture decisions (`docs/adr/`); Roadmap A drafted (`docs/roadmap-a.md`, Proposed); Roadmap B not written yet. No application code yet; do not build product features until the founders approve the MVP roadmap.
+- Foundation assignment, **Phase 3 of 5: architecture, roadmaps and ADRs**. Phase 2 (product discovery) closed on 2026-12-17 (D26). Architecture drafts exist; ADRs 0001–0004 record the approved architecture decisions (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B not written yet. No application code yet; build in the order of Roadmap A, starting with M0, and only after the milestone's spec is merged.
 - Decisions and their status live in `docs/decision-log.md`. Read it first; it is the source of truth.
 - Discovery work (Phase 2, kept as history) lives in `docs/discovery/`; architecture drafts (Proposed) in `docs/architecture/`; architecture decision records in `docs/adr/`.
 - Machine setup for a founder: `docs/setup.md`.
@@ -14,7 +14,7 @@ AI-powered health and nutrition product built by two founders. Early stage: scop
 
 1. Environment and repository audit: done (2026-12-09).
 2. Product discovery and research: done (2026-12-17, D26); outcomes recorded as D8–D26.
-3. Architecture, Roadmap A (fast MVP), Roadmap B (long-term vision), ADRs: in progress; architecture drafts started (`docs/architecture/`); ADRs 0001–0004 written (`docs/adr/`); Roadmap A drafted (`docs/roadmap-a.md`); Roadmap B not written yet. Needs founder approval.
+3. Architecture, Roadmap A (fast MVP), Roadmap B (long-term vision), ADRs: in progress; architecture drafts started (`docs/architecture/`); ADRs 0001–0004 written (`docs/adr/`); Roadmap A approved (`docs/roadmap-a.md`, D31); Roadmap B not written yet and needs founder approval.
 4. Development environment and agent harness: after approval.
 5. Verification and handover.
 

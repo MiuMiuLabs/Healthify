@@ -1,6 +1,6 @@
 # Roadmap A: fast MVP
 
-Status: **Proposed**, for founder approval. Nothing here is approved until it is recorded in [`decision-log.md`](decision-log.md).
+Status: **Approved** (D31 in [`decision-log.md`](decision-log.md)). Decisions listed as "needed first" under a milestone stay open until they are recorded there.
 Date: 2026-12-17
 
 Roadmap A turns the approved build order (D19) into milestones with a clear goal, scope, contracts, tests and exit criteria for each. Roadmap B (long-term vision) is a separate document.
@@ -19,22 +19,22 @@ Roadmap A turns the approved build order (D19) into milestones with a clear goal
 
 ## 2. Product goal and metrics
 
-**Goal (Recommendation):** a founder can install the app on their own phone, set a calorie target, log a day of eating by hand and through chat with numbers that are provably right, and see steps next to calories; and a technical reviewer can verify how it is built.
+**Goal (Approved, D31):** a founder can install the app on their own phone, set a calorie target, log a day of eating by hand and through chat with numbers that are provably right, and see steps next to calories; and a technical reviewer can verify how it is built.
 
 Classic product metrics (retention, revenue) do not apply: there are two users and no customers (D11). The metrics measure demo quality and engineering evidence instead.
 
-**North Star (Recommendation):** number of D19 features that meet the Definition of Done (§4) and pass their end-to-end demo script on a real phone.
+**North Star (Approved, D31):** number of D19 features that meet the Definition of Done (§4) and pass their end-to-end demo script on a real phone.
 
-| Metric | Measures | Target (Hypothesis) |
+| Metric | Measures | Target (Approved, D31) |
 |---|---|---|
-| Grounded logging accuracy | Share of test meals where the logged kcal match the food database within ±10% | **Approved (D29):** ≥ 95% on a fixed evaluation set of ≥ 50 meals (synthetic and founders' own, D25) |
+| Grounded logging accuracy | Share of test meals where the logged kcal match the food database within ±10% | ≥ 95% on a fixed evaluation set of ≥ 50 meals (synthetic and founders' own, D25); approved separately as D29 |
 | Unsupported numbers | Numbers shown in chat that do not come from a service (architecture README, assumption 6) | 0 in the evaluation set |
 | Manual-flow parity | Each chat flow has a manual flow calling the same endpoint (D13) | 100% of shipped flows |
 | Demo script pass | Scripted end-to-end run on a physical phone over WireGuard | Passes for every shipped feature |
 | Quality gates | ruff, pyright strict, pytest, Schemathesis green on `main` | Always green |
 | Cost | Money spent on LLM APIs or hosting | 0 EUR (D21) |
 
-Grounded logging accuracy is approved (D29); the other targets are Hypotheses. The evaluation set itself is fixed in M5's spec, approved before M5 code starts.
+The targets are agreed goals, not evidence-based figures. The evaluation set itself is fixed in M5's spec, approved before M5 code starts.
 
 ## 3. Capacity and cadence
 
@@ -66,7 +66,7 @@ Now / Next / Later view:
 
 ```mermaid
 ---
-title: Healthify Roadmap A - milestones (Proposed)
+title: Healthify Roadmap A - milestones
 ---
 flowchart LR
   M0["M0 Foundation<br/>repo, CI, Compose, spikes"] --> M1["M1 Onboarding<br/>gateway + profile"]
@@ -213,7 +213,7 @@ Status: Proposed
 Answers from one founder on 2026-12-17 (translated from Greek); the other founder's review of the pull request that adds this roadmap confirms them:
 
 1. v0.1.0 is cut after M5 (features 1–4); features 5–7 follow as v0.2.0 and v0.3.0 ("yes").
-2. Grounded logging accuracy target approved as D29 (one founder on 2026-12-17; the other confirms by reviewing the pull request that records it): at least 95% of evaluation meals within ±10% kcal. "Grounded logging accuracy" means: for a meal described in chat, the system picks the right food and amount, so the logged kcal match what a person would log by hand from the same food database. It does not measure how accurate the food database itself is. The North Star and the other targets in §2 stay as written (Recommendation and Hypothesis).
+2. Grounded logging accuracy target approved as D29 (one founder on 2026-12-17; the other confirms by reviewing the pull request that records it): at least 95% of evaluation meals within ±10% kcal. "Grounded logging accuracy" means: for a meal described in chat, the system picks the right food and amount, so the logged kcal match what a person would log by hand from the same food database. It does not measure how accurate the food database itself is. The North Star and the other targets in §2 are approved as written (D31).
 3. M4 and M5 run in parallel, one founder each ("yes").
 4. CI: the repository becomes public so that GitHub Actions and GitHub's free security features can be used ("we will make the repo public to get GitHub's CI"). Recorded as D28 (was P5). Before the switch: check the full Git history for secrets and personal data, because everything becomes visible, including old commits.
 5. Remote access for demos away from home is deferred to v0.2.0 or later ("in v2, later").
