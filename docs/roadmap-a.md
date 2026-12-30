@@ -27,14 +27,14 @@ Classic product metrics (retention, revenue) do not apply: there are two users a
 
 | Metric | Measures | Target (Hypothesis) |
 |---|---|---|
-| Grounded logging accuracy | Share of test meals where the logged kcal and macros match the food database within tolerance | ≥ 95% on a fixed evaluation set of ≥ 50 meals (synthetic and founders' own, D25) |
+| Grounded logging accuracy | Share of test meals where the logged kcal match the food database within ±10% | **Approved (D29):** ≥ 95% on a fixed evaluation set of ≥ 50 meals (synthetic and founders' own, D25) |
 | Unsupported numbers | Numbers shown in chat that do not come from a service (architecture README, assumption 6) | 0 in the evaluation set |
 | Manual-flow parity | Each chat flow has a manual flow calling the same endpoint (D13) | 100% of shipped flows |
 | Demo script pass | Scripted end-to-end run on a physical phone over WireGuard | Passes for every shipped feature |
 | Quality gates | ruff, pyright strict, pytest, Schemathesis green on `main` | Always green |
 | Cost | Money spent on LLM APIs or hosting | 0 EUR (D21) |
 
-Targets are Hypotheses, not evidence-based. The tolerance (for example ±10% kcal per food item) and the evaluation set are fixed in M5's spec, approved before M5 code starts, so the v0.1.0 gate is measurable.
+Grounded logging accuracy is approved (D29); the other targets are Hypotheses. The evaluation set itself is fixed in M5's spec, approved before M5 code starts.
 
 ## 3. Capacity and cadence
 
@@ -213,7 +213,7 @@ Status: Proposed
 Answers from one founder on 2026-12-17 (translated from Greek); the other founder's review of the pull request that adds this roadmap confirms them:
 
 1. v0.1.0 is cut after M5 (features 1–4); features 5–7 follow as v0.2.0 and v0.3.0 ("yes").
-2. North Star and targets in §2: still open. "Grounded logging accuracy" means: for a meal described in chat, the system picks the right food and amount, so the logged kcal match what a person would log by hand from the same food database, within tolerance. It does not measure how accurate the food database itself is.
+2. Grounded logging accuracy target approved as D29 (one founder on 2026-12-17; the other confirms by reviewing the pull request that records it): at least 95% of evaluation meals within ±10% kcal. "Grounded logging accuracy" means: for a meal described in chat, the system picks the right food and amount, so the logged kcal match what a person would log by hand from the same food database. It does not measure how accurate the food database itself is. The North Star and the other targets in §2 stay as written (Recommendation and Hypothesis).
 3. M4 and M5 run in parallel, one founder each ("yes").
 4. CI: the repository becomes public so that GitHub Actions and GitHub's free security features can be used ("we will make the repo public to get GitHub's CI"). Recorded as D28 (was P5). Before the switch: check the full Git history for secrets and personal data, because everything becomes visible, including old commits.
 5. Remote access for demos away from home is deferred to v0.2.0 or later ("in v2, later").
