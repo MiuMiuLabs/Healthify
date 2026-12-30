@@ -66,8 +66,8 @@ Each spike uses a `spike/` branch, may be thrown away, and ends with a Finding: 
 - **Not covered:** the Python services and ai-brain do not exist yet. The Finding must say so and leave room for them.
 - **Who:** the founder with 32 GB measures; the founder with 16 GB repeats a short run, because each founder runs the full stack on their own laptop.
 - **Time box:** 3 hours.
-- **Thresholds: not decided.** Starting point for discussion (Hypothesis): about 3 GB is comfortable and about 4 GB is acceptable on the 16 GB laptop. One observation on that laptop (2026-12-30): 4.4 GB available with everyday programs open, 9.2 GB after closing some. The founders set the limits after seeing the measurements.
-- **If it does not fit:** first run only the services a task needs (Compose profiles). Revisit D17 only if that is not enough.
+- **Limit (D38):** 6 GB for the full local stack, set after the measurements on both laptops: 1.5 and 1.7 GiB under load for the databases and Keycloak ([Finding](../../spikes/s1-memory/README.md)). D17 stands.
+- **If the stack later goes over the limit:** first run only the services a task needs (Compose profiles). Revisit D17 only if that is not enough.
 
 ### S2 TLS inside the tunnel
 
@@ -115,7 +115,7 @@ One topic per pull request (D6):
 | Decision | When | Who |
 |---|---|---|
 | Making the repository public (D28): a separate, explicit order | Done on 2026-12-30 (D36); R5 is no longer blocked | Both founders |
-| Memory limits, and whether D17 stands | After S1 | Both founders |
+| Memory limits, and whether D17 stands | Done on 2026-12-30: 6 GB for the full stack, D17 stands (D38) | Both founders |
 | How the app trusts our certificate | After S2, as an ADR before M2 | Both founders |
 | Narrower sandbox list | With R9 | Both founders |
 

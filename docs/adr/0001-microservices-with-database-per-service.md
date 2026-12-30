@@ -42,7 +42,7 @@ Bad:
 
 - No cross-service transactions. Example: ticking a planned meal updates meal-plan's database and then asks user-log to add the calories. If the second call fails, the plan says "eaten" but the counter missed it; if it is retried after a hidden success, the calories count twice.
 - Mitigation (Approved, D30): every cross-service write carries an idempotency key, so a retry never writes twice. The meal-plan to user-log contract is designed before feature 5 (D19).
-- More containers and memory use on one laptop: one PostgreSQL per service, plus Keycloak's (ADR 0003).
+- More containers and memory use on one laptop: one PostgreSQL per service, plus Keycloak's (ADR 0003). Spike S1 measured 1.5 and 1.7 GiB under load for all of them on the two laptops; the choice stands, with a 6 GB limit for the full stack (D38).
 - Contracts between services must be designed before every feature that spans services (D15).
 
 Risks:

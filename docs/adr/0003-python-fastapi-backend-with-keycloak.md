@@ -43,7 +43,7 @@ Good:
 
 Bad:
 
-- Keycloak is heavy (a JVM container plus its own PostgreSQL) on a laptop already running one PostgreSQL per service. Not measured yet; check memory use in the walking skeleton.
+- Keycloak is heavy (a JVM container plus its own PostgreSQL) on a laptop already running one PostgreSQL per service. Spike S1 measured about 0.7 GiB for Keycloak under load with a 1 GiB limit ([`../../spikes/s1-memory/README.md`](../../spikes/s1-memory/README.md)); the full stack has a 6 GB limit (D38).
 - Async SQLAlchemy and strict pyright have a learning curve.
 - tenacity retries repeat cross-service writes, so those writes depend on idempotency keys (D30).
 
