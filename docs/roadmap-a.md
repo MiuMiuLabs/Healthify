@@ -137,7 +137,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 
 - **User story (H1):** I type "two eggs and a slice of toast" and get a confirm card with numbers from the food database; nothing is saved until I confirm.
 - **Services:** ai-brain (headless Claude Agent SDK, D27), mcp-tools. Diagrams 05, 06, 08, 10.
-- **Decisions needed first:** Agent SDK spike result (M0); whether both founders can run sessions at once under one account (open question); what data the session sends to Anthropic, given D25 (privacy note in the spec).
+- **Decisions needed first:** Agent SDK spike result (done, [`spikes/s3-claude-sign-in.md`](spikes/s3-claude-sign-in.md); own token per founder, D37); what data the session sends to Anthropic, given D25 (privacy note in the spec).
 - **P0:** pending entry, confirmed through the gateway, not through the AI (assumption 5); degraded mode when the sign-in expires (diagram 10).
 - **Evaluation (H3 showcase):** fixed set of ≥ 50 meals with expected values; accuracy and unsupported-number metrics from §2; results published in the repository.
 - **Exit:** evaluation targets met; v0.1.0 release checklist (§7) passes; tag `v0.1.0` on `main`.
@@ -169,7 +169,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 | Claude sign-in inside a container fails or expires often | Chat unusable | M0 spike; degraded mode in M5; manual flows always work |
 | Terms-of-service risk of a personal subscription (ADR 0004) | Access could be restricted | Accepted for local stage (D21); provider kept behind ai-brain |
 | No Greek food composition source | Counter and grounding inaccurate for Greek food | Research before M3; fall back to an international source with known gaps |
-| One shared Claude account may not allow two sessions at once | Parallel M4/M5 work and two stacks blocked | Research before M5 (open question) |
+| One shared Claude account may not allow two sessions at once | Parallel M4/M5 work and two stacks blocked | Resolved: each founder uses their own account and token (D37) |
 | Health data leaves the laptop through the AI session | Privacy and GDPR exposure | Only founders' own and synthetic data (D25); document what is sent in M5 spec |
 | Demo only works on the home network | Weak demo away from home | Accepted for v0.1.0; remote access deferred to v0.2.0 or later (§9) |
 | Making the repository public exposes all history | Leaked secret or personal data | History scan before the switch (§9) and personal email addresses removed (D34, D35), both done 2026-12-30; secret scanning and push protection on since the switch (D36) |

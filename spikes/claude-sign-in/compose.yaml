@@ -1,0 +1,12 @@
+# Throwaway spike S3 (docs/specs/m0-foundation.md). Not product code.
+name: healthify-spike-sign-in
+services:
+  brain:
+    build: .
+    mem_limit: 2g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    secrets: [claude_token]
+secrets:
+  claude_token:
+    file: ./secrets/claude_token

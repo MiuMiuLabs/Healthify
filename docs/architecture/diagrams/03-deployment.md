@@ -41,7 +41,7 @@ flowchart LR
                 NUT["nutrition<br/>networks: core, egress, data-nut"]
             end
         end
-        VOL[("claude-config<br/>named volume")]
+        VOL[("Claude token<br/>Compose secret")]
     end
 
     ANTH["Anthropic"]

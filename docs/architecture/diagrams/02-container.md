@@ -33,7 +33,7 @@ flowchart LR
             KDB[("Keycloak database<br/>PostgreSQL")]
             NDB[("nutrition store<br/>foods, recipes, pgvector for RAG<br/>PostgreSQL")]
         end
-        CREDS[("claude-config<br/>named volume<br/>Claude login done inside the container")]
+        CREDS[("Claude token<br/>Compose secret<br/>each founder uses their own")]
     end
 
     subgraph EXT["External services"]
