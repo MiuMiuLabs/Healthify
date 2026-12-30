@@ -1,0 +1,90 @@
+# Spike S1: memory use of six PostgreSQL containers plus Keycloak.
+# Throwaway: no published ports, no internet access, no real data and no secrets. That is the
+# only reason the databases accept connections without a password. Never copy this to a service.
+# Both founders must use the same limits (docs/specs/m0-foundation.md, S1).
+name: healthify-s1
+
+x-postgres: &postgres
+  image: postgres:18.7-trixie
+  mem_limit: 256m
+  memswap_limit: 256m # equal to mem_limit: no swap, so the numbers are honest
+  environment:
+    POSTGRES_USER: spike
+    POSTGRES_DB: spike
+    POSTGRES_HOST_AUTH_METHOD: trust
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U spike -d spike"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+
+services:
+  user-log-db:
+    <<: *postgres
+    networks: [data-log]
+    volumes: ["user-log-data:/var/lib/postgresql"]
+  nutrition-db:
+    <<: *postgres
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    networks: [data-nut]
+    volumes: ["nutrition-data:/var/lib/postgresql"]
+  profile-db:
+    <<: *postgres
+    networks: [data-pro]
+    volumes: ["profile-data:/var/lib/postgresql"]
+  meal-plan-db:
+    <<: *postgres
+    networks: [data-mpl]
+    volumes: ["meal-plan-data:/var/lib/postgresql"]
+  activity-db:
+    <<: *postgres
+    networks: [data-act]
+    volumes: ["activity-data:/var/lib/postgresql"]
+  keycloak-db:
+    <<: *postgres
+    networks: [data-idp]
+    volumes: ["keycloak-data:/var/lib/postgresql"]
+
+  keycloak:
+    build:
+      context: .
+      dockerfile: Dockerfile.keycloak
+    command: ["start", "--optimized", "--import-realm"]
+    mem_limit: 1g # the JVM sizes its heap from this (70% by default)
+    memswap_limit: 1g
+    environment:
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/spike
+      KC_DB_USERNAME: spike
+      KC_HTTP_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_CACHE: local
+    depends_on:
+      keycloak-db: { condition: service_healthy }
+    networks: [data-idp]
+
+  # Load generator, not part of the measurement: `docker compose run --rm login-load`
+  login-load:
+    image: curlimages/curl:8.24.0
+    profiles: [load]
+    entrypoint: ["sh", "/load/login-load.sh"]
+    environment:
+      LOGINS: ${LOGINS:-1000}
+      PARALLEL: ${PARALLEL:-5}
+    volumes: ["./login-load.sh:/load/login-load.sh:ro"]
+    networks: [data-idp]
+
+networks:
+  data-log: { internal: true }
+  data-nut: { internal: true }
+  data-pro: { internal: true }
+  data-mpl: { internal: true }
+  data-act: { internal: true }
+  data-idp: { internal: true }
+
+volumes:
+  user-log-data:
+  nutrition-data:
+  profile-data:
+  meal-plan-data:
+  activity-data:
+  keycloak-data:
