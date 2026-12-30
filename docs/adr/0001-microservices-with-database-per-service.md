@@ -41,7 +41,7 @@ Good:
 Bad:
 
 - No cross-service transactions. Example: ticking a planned meal updates meal-plan's database and then asks user-log to add the calories. If the second call fails, the plan says "eaten" but the counter missed it; if it is retried after a hidden success, the calories count twice.
-- Mitigation (Proposed, P10): every cross-service write carries an idempotency key, so a retry never writes twice. The meal-plan to user-log contract is designed before feature 5 (D19).
+- Mitigation (Approved, D30): every cross-service write carries an idempotency key, so a retry never writes twice. The meal-plan to user-log contract is designed before feature 5 (D19).
 - More containers and memory use on one laptop: one PostgreSQL per service, plus Keycloak's (ADR 0003).
 - Contracts between services must be designed before every feature that spans services (D15).
 
@@ -58,5 +58,5 @@ Risks:
 
 ## Sources
 
-- [`../decision-log.md`](../decision-log.md): D1, D11, D13, D15, D16, D17, D19, D20, D21; P6 (superseded); P10 (proposed)
+- [`../decision-log.md`](../decision-log.md): D1, D11, D13, D15, D16, D17, D19, D20, D21, D30 (was P10); P6 (superseded)
 - [`../architecture/README.md`](../architecture/README.md) and its diagrams (pull requests #5, #7)

@@ -45,7 +45,7 @@ Bad:
 
 - Keycloak is heavy (a JVM container plus its own PostgreSQL) on a laptop already running one PostgreSQL per service. Not measured yet; check memory use in the walking skeleton.
 - Async SQLAlchemy and strict pyright have a learning curve.
-- tenacity retries repeat cross-service writes, so those writes depend on idempotency keys (P10).
+- tenacity retries repeat cross-service writes, so those writes depend on idempotency keys (D30).
 
 Risks:
 
@@ -59,6 +59,6 @@ Risks:
 
 ## Sources
 
-- [`../decision-log.md`](../decision-log.md): D1, D20, D21; P10 (proposed)
+- [`../decision-log.md`](../decision-log.md): D1, D20, D21, D30 (was P10)
 - ADR 0001, ADR 0002, ADR 0004
 - [`../architecture/README.md`](../architecture/README.md): assumptions 1, 16, 17; diagram 18 (login sequence)

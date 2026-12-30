@@ -37,12 +37,11 @@ Status vocabulary, from the founders' brief: **Idea** → **Hypothesis** → **F
 | D27 | 2026-12-17 | ai-brain runs a headless Claude Agent SDK session, authenticated with the founder's own Claude Code sign-in, and calls tools through mcp-tools. Builds on D11 and D21; settles the AI SDK question that D20 left open. | Recorded in [`adr/0004-ai-through-founders-claude-sign-in.md`](adr/0004-ai-through-founders-claude-sign-in.md). The Agent SDK version is verified before implementation (D20). How the sign-in behaves inside a container is a spike candidate. Approved by one founder on 2026-12-17 (message, translated from Greek: "I agree with the headless Claude Agent SDK"); the other founder's review of the pull request that records it confirms it. |
 | D28 | 2026-12-17 | The repository becomes public, so that GitHub Actions and GitHub's free security features (rulesets, secret scanning, push protection, code scanning) can be used. (Was P5.) | Not switched yet: changing visibility is a governance action that needs its own explicit order (D24). Before the switch, scan the full Git history for secrets and personal data, because old commits become visible too. `prompt.md` and `local/` stay out of version control. Approved by one founder on 2026-12-17 (message, translated from Greek: "we will make the repo public to get GitHub's CI"); the other founder's review of the pull request that records it confirms it. |
 | D29 | 2026-12-17 | Release target for chat food logging in v0.1.0: at least 95% of a fixed evaluation set of at least 50 meals are logged within ±10% of the kcal a person would log by hand from the same food database. | Gate for milestone M5 in [`roadmap-a.md`](roadmap-a.md). Measures the AI's choice of food and amount, not the accuracy of the food database. Evaluation set defined in M5's spec, using only synthetic and founders' own data (D25). Approved by one founder on 2026-12-17 (message, translated from Greek: "I approve the 95%"), after the other founder's approving review of pull request #13; the review of the pull request that records it confirms it. |
+| D30 | 2026-12-17 | Every write that one service makes to another carries an idempotency key; the receiving service stores processed keys and ignores repeats. (Was P10.) | Needed because D17 rules out cross-service transactions and D20's tenacity retries repeat calls ([`adr/0001-microservices-with-database-per-service.md`](adr/0001-microservices-with-database-per-service.md)). First used in the meal-plan to user-log contract (D16, feature 5 in D19). Approved by both founders on 2026-12-17 (one founder's message: "agree with all of it"; proposed by the other founder in the pull request that records it). |
 
 ## Proposed (awaiting founder approval)
 
-| ID | Proposal | Notes |
-|---|---|---|
-| P10 | Every write that one service makes to another carries an idempotency key; the receiving service stores processed keys and ignores repeats. | Needed because D17 rules out cross-service transactions and D20's tenacity retries repeat calls ([`adr/0001-microservices-with-database-per-service.md`](adr/0001-microservices-with-database-per-service.md)). First used in the meal-plan to user-log contract (D16, feature 5 in D19). |
+No open P items. [Roadmap A](roadmap-a.md) as a whole is still Proposed.
 
 ## Superseded
 
@@ -58,6 +57,7 @@ Proposals replaced by a decision, or approved as written and moved to the Approv
 | P3 | No MCP servers for now. | D23 (approved as written) |
 | P4 | Claude may run remote operations (`gh`, `git fetch/pull/push`) through the sandbox exclusions, each with approval. Push, merge and governance changes need explicit approval per action. | D24 (approved as written) |
 | P9 | The MVP runs only with the founders' own data and synthetic data; no public sign-up before an explicit-consent flow and a DPIA. | D25 (approved as written) |
+| P10 | Every write that one service makes to another carries an idempotency key; the receiving service stores processed keys and ignores repeats. | D30 (approved as written) |
 
 ## Open questions
 

@@ -144,7 +144,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 ### M6 Weekly meal plan (feature 5)
 
 - **Services:** meal-plan (+ PostgreSQL). Diagrams 12, 14, 15.
-- **Decisions needed first:** P10 (Proposed; needs approval before M6); meal-plan → user-log write contract (ADR 0001).
+- **Decisions needed first:** meal-plan → user-log write contract (ADR 0001), with idempotency keys (D30).
 - **Exit:** a week is generated within the target; ticking a meal updates the counter exactly once, also on retry.
 
 ### M7 Ingredient substitution with RAG (feature 6)
