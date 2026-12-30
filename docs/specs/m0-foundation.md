@@ -1,6 +1,6 @@
 # Spec: M0 Foundation
 
-Status: **Proposed**. No M0 code starts before this spec is reviewed and merged (Definition of Done, [Roadmap A](../roadmap-a.md) §4).
+Status: **Approved** (reviewed and merged in pull request #2 of the new repository (D35) on 2026-12-30, as the Definition of Done in [Roadmap A](../roadmap-a.md) §4 requires). Items marked Proposed, Hypothesis or "not decided" below stay open.
 Date: 2026-12-30
 
 ## 1. Problem and user
@@ -113,7 +113,7 @@ One topic per pull request (D6):
 
 | Decision | When | Who |
 |---|---|---|
-| Making the repository public (D28): a separate, explicit order | Before R5, because D28 plans CI on the public repository | Both founders |
+| Making the repository public (D28): a separate, explicit order | Done on 2026-12-30 (D36); R5 is no longer blocked | Both founders |
 | Memory limits, and whether D17 stands | After S1 | Both founders |
 | How the app trusts our certificate | After S2, as an ADR before M2 | Both founders |
 | Narrower sandbox list | With R9 | Both founders |
