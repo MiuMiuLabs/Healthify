@@ -1,0 +1,25 @@
+{
+  "realm": "spike",
+  "enabled": true,
+  "sslRequired": "none",
+  "clients": [
+    {
+      "clientId": "spike-load",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true
+    }
+  ],
+  "users": [
+    {
+      "username": "spike-user",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "spike-user@example.com",
+      "firstName": "Spike",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "spike-only-dummy", "temporary": false }]
+    }
+  ]
+}
