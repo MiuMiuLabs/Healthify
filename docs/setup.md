@@ -46,18 +46,13 @@ gh repo clone MiuMiuLabs/Healthify ~/Desktop/Healthify
 cd ~/Desktop/Healthify
 ```
 
-The repository moved from `MiuMiuOrganization/Healthify` to `MiuMiuLabs/Healthify`. GitHub redirects the old URL for now, but an existing clone should point `origin` at the new location:
+**If you have a clone made before 2026-12-30:** the repository was recreated with a clean history (D35), so the old clone does not match it. Never push from it: that would publish the old commits and the personal email addresses in them. Rename the old folder, clone again as above, then copy over your ignored files (`prompt.md`, `local/`, `.claude/settings.local.json`).
 
-```bash
-git remote set-url origin https://github.com/MiuMiuLabs/Healthify.git
-git remote -v
-```
-
-Set your identity for this repository, unless you already set it globally. The email becomes public if the repository goes public; GitHub's noreply address (`<id>+<login>@users.noreply.github.com`) avoids that. Add the email you use to <https://github.com/settings/emails> so commits link to your account.
+Set your identity for this repository, unless you already set it globally. Use GitHub's noreply address (`<id>+<login>@users.noreply.github.com`), because the email in every commit becomes public with the repository (D34). You find it at <https://github.com/settings/emails>; also turn on "Keep my email addresses private" there, so that merges made on the website use it too.
 
 ```bash
 git config user.name "Your Name"
-git config user.email "you@example.com"
+git config user.email "<id>+<login>@users.noreply.github.com"
 ```
 
 Enable the shared Git hooks. The `pre-push` hook refuses direct pushes to `main` (decision D6):

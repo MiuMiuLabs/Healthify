@@ -3,7 +3,7 @@
 Status: **Approved** (D31 in [`decision-log.md`](decision-log.md)). Decisions listed as "needed first" under a milestone stay open until they are recorded there.
 Date: 2026-12-17
 
-Roadmap A turns the approved build order (D19) into milestones with a clear goal, scope, contracts, tests and exit criteria for each. Roadmap B (long-term vision) is a separate document.
+Roadmap A turns the approved build order (D19) into milestones with a clear goal, scope, contracts, tests and exit criteria for each. Roadmap B (long-term vision) is a separate document: [`roadmap-b.md`](roadmap-b.md).
 
 ## 1. Inputs (approved)
 
@@ -93,7 +93,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 ### M0 Foundation (before feature 1)
 
 - **Goal:** everything a feature needs exists, so M1 is only feature work.
-- **Decisions needed first:** none; P5 settled by D28 (public repository, GitHub Actions). Before going public: history scan for secrets and personal data.
+- **Decisions needed first:** none; P5 settled by D28 (public repository, GitHub Actions). Before going public: history scan for secrets and personal data (done 2026-12-30) and removal of the personal email addresses it found (D34, method D35).
 - **Scope:** uv workspace with `common` package; Docker Compose skeleton; pre-commit, ruff, pyright, pytest with testcontainers; CI on pull requests if decided; library versions verified (D20); narrow the D5 sandbox list (open question); local secrets handling for databases and Keycloak (never in the repository, D7); backup approach for the per-service databases.
 - **Spikes (time-boxed, branch type `spike/`):** TLS inside the tunnel on iOS and Android; Claude Agent SDK sign-in inside a container (ADR 0004); memory use of one PostgreSQL per service plus Keycloak on the founders' laptops (ADR 0001, 0003).
 - **Exit:** `docker compose up` starts an empty service with health check; quality gates green in CI, or in local pre-commit if no CI is chosen; spike results recorded as Findings.
@@ -171,7 +171,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 | One shared Claude account may not allow two sessions at once | Parallel M4/M5 work and two stacks blocked | Research before M5 (open question) |
 | Health data leaves the laptop through the AI session | Privacy and GDPR exposure | Only founders' own and synthetic data (D25); document what is sent in M5 spec |
 | Demo only works on the home network | Weak demo away from home | Accepted for v0.1.0; remote access deferred to v0.2.0 or later (§9) |
-| Making the repository public exposes all history | Leaked secret or personal data | History scan before the switch (§9) |
+| Making the repository public exposes all history | Leaked secret or personal data | History scan before the switch (§9); done 2026-12-30, personal email addresses to be removed first (D34) |
 
 ## 7. v0.1.0 release checklist (local demo, no hosting)
 
