@@ -94,7 +94,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 
 - **Goal:** everything a feature needs exists, so M1 is only feature work.
 - **Spec:** [`specs/m0-foundation.md`](specs/m0-foundation.md).
-- **Decisions needed first:** none; P5 settled by D28 (public repository, GitHub Actions). Before going public: history scan for secrets and personal data (done 2026-12-30) and removal of the personal email addresses it found (D34, method D35).
+- **Decisions needed first:** none; P5 settled by D28 (public repository, GitHub Actions). The repository is public since 2026-12-30 (D36), after a history scan for secrets and personal data and the removal of the personal email addresses it found (D34, method D35).
 - **Scope:** uv workspace with `common` package; Docker Compose skeleton; pre-commit, ruff, pyright, pytest with testcontainers; CI on pull requests if decided; library versions verified (D20); narrow the D5 sandbox list (open question); local secrets handling for databases and Keycloak (never in the repository, D7); backup approach for the per-service databases.
 - **Spikes (time-boxed, branch type `spike/`):** TLS inside the tunnel on iOS and Android; Claude Agent SDK sign-in inside a container (ADR 0004); memory use of one PostgreSQL per service plus Keycloak on the founders' laptops (ADR 0001, 0003).
 - **Exit:** `docker compose up` starts an empty service with health check; quality gates green in CI, or in local pre-commit if no CI is chosen; spike results recorded as Findings.
@@ -172,7 +172,7 @@ M4 and M5 both depend only on M3, so the two founders can build them in parallel
 | One shared Claude account may not allow two sessions at once | Parallel M4/M5 work and two stacks blocked | Research before M5 (open question) |
 | Health data leaves the laptop through the AI session | Privacy and GDPR exposure | Only founders' own and synthetic data (D25); document what is sent in M5 spec |
 | Demo only works on the home network | Weak demo away from home | Accepted for v0.1.0; remote access deferred to v0.2.0 or later (§9) |
-| Making the repository public exposes all history | Leaked secret or personal data | History scan before the switch (§9); done 2026-12-30, personal email addresses to be removed first (D34) |
+| Making the repository public exposes all history | Leaked secret or personal data | History scan before the switch (§9) and personal email addresses removed (D34, D35), both done 2026-12-30; secret scanning and push protection on since the switch (D36) |
 
 ## 7. v0.1.0 release checklist (local demo, no hosting)
 
@@ -216,5 +216,5 @@ Answers from one founder on 2026-12-17 (translated from Greek); the other founde
 1. v0.1.0 is cut after M5 (features 1–4); features 5–7 follow as v0.2.0 and v0.3.0 ("yes").
 2. Grounded logging accuracy target approved as D29 (one founder on 2026-12-17; the other confirms by reviewing the pull request that records it): at least 95% of evaluation meals within ±10% kcal. "Grounded logging accuracy" means: for a meal described in chat, the system picks the right food and amount, so the logged kcal match what a person would log by hand from the same food database. It does not measure how accurate the food database itself is. The North Star and the other targets in §2 are approved as written (D31).
 3. M4 and M5 run in parallel, one founder each ("yes").
-4. CI: the repository becomes public so that GitHub Actions and GitHub's free security features can be used ("we will make the repo public to get GitHub's CI"). Recorded as D28 (was P5). Before the switch: check the full Git history for secrets and personal data, because everything becomes visible, including old commits.
+4. CI: the repository becomes public so that GitHub Actions and GitHub's free security features can be used ("we will make the repo public to get GitHub's CI"). Recorded as D28 (was P5); done on 2026-12-30 (D36). Before the switch: check the full Git history for secrets and personal data, because everything becomes visible, including old commits.
 5. Remote access for demos away from home is deferred to v0.2.0 or later ("in v2, later").
